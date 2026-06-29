@@ -21,8 +21,6 @@ function ProductForm() {
       tempErrors.image = "Image URL is required.";
       isValid = false;
     }
-    
-    // --- ปรับปรุงเงื่อนไขของ Price ตรงนี้ ---
     if (!price.trim()) {
       tempErrors.price = "Price is required.";
       isValid = false;
@@ -30,8 +28,6 @@ function ProductForm() {
       tempErrors.price = "Price cannot be less than 0.";
       isValid = false;
     }
-    // ------------------------------------
-
     if (!description.trim()) {
       tempErrors.description = "Description is required.";
       isValid = false;
@@ -40,7 +36,7 @@ function ProductForm() {
       tempErrors.email = "Email is required.";
       isValid = false;
     } else if (!/\S+@\S+\.\S+/.test(email)) {
-      tempErrors.email = "Invalid email format.";
+      tempErrors.email = "Email is invalid.";
       isValid = false;
     }
 
@@ -52,9 +48,19 @@ function ProductForm() {
     e.preventDefault();
     
     if (validateForm()) {
-      const formData = { name, image, price: Number(price), description, email };
+      const formData = { 
+        name: name,
+        price: Number(price),
+        image: image,
+        description: description,
+        email: email 
+      };
+
+      const jsonString = JSON.stringify(formData, null, 2);
+
+      alert(jsonString);
+
       console.log("Submitted Data successfully:", formData);
-      alert("Product created successfully!");
     } else {
       console.log("Validation failed");
     }
